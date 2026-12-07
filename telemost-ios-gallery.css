@@ -1,0 +1,52 @@
+#work { container-type: inline-size; }
+#work .ledger-grid {
+  --ledger-width: 1700px;
+  max-width: var(--ledger-width);
+}
+.telemost-juice {
+
+  --accent: #4ddb56;
+  --phone-body: #1d1d1f;
+  --phone-rim: #38383a;
+  --phone-bezel: #000;
+  container-type: inline-size;
+  min-width: 0;
+  /* Let the strip reach past the centered text grid to the viewport edge. */
+  width: calc(100% + var(--margin) + max(0px, (100cqw - var(--ledger-width)) / 2));
+  margin: 22px 0 0;
+  padding-block: clamp(12px, 1.15vw, 18px);
+  border-radius: 22px;
+}
+.telemost-juice .gallery-stage {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.telemost-juice .phones-track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 2cqi, 14px);
+  padding-block: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.telemost-juice .phones-track::-webkit-scrollbar { display: none; }
+.telemost-juice .phone-slot {
+  flex: 0 0 var(--screen-width, min(80%, 228px));
+  scroll-snap-align: start;
+}
+.telemost-juice .phone-frame {
+  padding: 3px;
+  background: var(--phone-body);
+  border: 1px solid var(--phone-rim);
+  border-radius: 10% / 4.65%;
+}
+.telemost-juice .phone-screen {
+  background: var(--phone-bezel);
+  border-radius: 9% / 4.2%;
+  overflow: hidden;
+}
+.telemost-juice .phone-screen img { display: block; width: 100%; height: auto; }
+.telemost-juice :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.telemost-juice .phones-track:focus-visible { outline-offset: -2px; }
