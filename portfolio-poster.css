@@ -253,17 +253,17 @@ body {
 }
 .paper-title h3 { font-size: clamp(22px, 1.9vw, 29px); }
 .paper-title p { margin: 10px 0 7px; max-width: 40ch; text-wrap: pretty; }
+.paper-content > :last-child { justify-self: end; text-align: end; }
 .paper-title small { color: #55554e; }
 .paper-title a { text-decoration-color: #97958c; }
 footer { border-top: 1px solid #c8d4cd; }
 .footer-inner {
-  max-width: none;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
 }
-footer nav { gap: 12px 24px; font-size: .9375rem; }
+footer nav { justify-content: flex-end; gap: 12px 24px; font-size: .9375rem; }
 .mastline a:hover, .caption a:hover, footer a:hover, .history-heading a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -272,7 +272,6 @@ footer nav { gap: 12px 24px; font-size: .9375rem; }
 
 @media (min-width: 761px) and (max-width: 1050px) {
   .ledger-grid, .paper-title { grid-template-columns: minmax(18rem, 3.6fr) minmax(0, 7.4fr); }
-  .paper-content { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -284,12 +283,12 @@ footer nav { gap: 12px 24px; font-size: .9375rem; }
   .paper-content { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 720px) {
-  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-inner { flex-direction: column; align-items: stretch; }
   .poster h1 { font-size: 9.8cqw; margin-block: 40px 22px; }
   .history-date { font-size: 12px; }
 }
 @media (max-width: 370px) {
   .audience-growth { column-gap: 10px; }
   .caption { grid-template-columns: 1fr; }
-  .caption a { grid-area: 3 / 1; justify-self: start; margin-top: 6px; }
+  .caption a { grid-area: 3 / 1; justify-self: end; margin-top: 6px; }
 }
